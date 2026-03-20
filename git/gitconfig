@@ -1,0 +1,32 @@
+[user]
+	email = pedrogbfernandes@gmail.com
+	name = Pedro Fernandes
+[alias]
+	st = status
+	d = diff
+	co = checkout
+	br = branch
+	last = log -1 HEAD
+	cane = commit --amend --no-edit
+	pr = pull --rebase
+	lo = log --oneline -n 10
+	s = status
+	a = add .
+	cm = commit -m
+	rh = reset --hard
+	rehash = commit --amend --no-edit --allow-empty
+	retrigger = !git commit --amend --no-edit --allow-empty && git push -f
+	b = !~/.git-branch-pretty
+
+[core]
+    pager = delta
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true  # use n and N to move between diff sections
+    dark = true      # or light = true, or omit for auto-detection
+
+[merge]
+    conflictStyle = zdiff3

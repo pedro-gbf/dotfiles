@@ -1,0 +1,16 @@
+#!/bin/bash
+git branch --sort=-committerdate --format='%(HEAD)|%(refname:short)|%(objectname:short)|%(authorname)|%(committerdate:relative)|%(contents:subject)' | {
+  lines=()
+  max_b=0; max_h=0; max_a=0; max_d=0
+  while IFS='|' read -r head branch hash author date subject; do
+    (( ${#branch} > max_b )) && max_b=${#branch}
+    (( ${#hash} > max_h )) && max_h=${#hash}
+    (( ${#author} > max_a )) && max_a=${#author}
+    (( ${#date} > max_d )) && max_d=${#date}
+    lines+=("$head|$branch|$hash|$author|$date|$subject")
+  done
+  for line in "${lines[@]}"; do
+    IFS='|' read -r head branch hash author date subject <<< "$line"
+    printf "%s \033[32m%-${max_b}s\033[0m | \033[33m%-${max_h}s\033[0m | \033[35m%-${max_a}s\033[0m | \033[36m%-${max_d}s\033[0m | %s\n" "$head" "$branch" "$hash" "$author" "$date" "$subject"
+  done
+}
