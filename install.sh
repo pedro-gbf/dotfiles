@@ -39,7 +39,7 @@ install_packages() {
         if ! command -v brew &>/dev/null; then
             error "Homebrew not found. Install it from https://brew.sh"
         fi
-        brew install git delta starship nvm rbenv zsh-autosuggestions zsh-syntax-highlighting
+        brew install git delta starship nvm rbenv zsh-autosuggestions zsh-syntax-highlighting zoxide
         brew install --cask kitty zed
     elif [[ "$OS" == "arch" ]]; then
         local aur_helper="yay"
@@ -48,7 +48,7 @@ install_packages() {
             aur_helper="sudo pacman"
         fi
         sudo pacman -S --needed --noconfirm git git-delta starship nvm rbenv \
-            zsh-autosuggestions zsh-syntax-highlighting kitty
+            zsh-autosuggestions zsh-syntax-highlighting zoxide kitty
         $aur_helper -S --needed --noconfirm zed
     else
         warn "Unknown OS — skipping package installation. Install manually."
